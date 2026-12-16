@@ -1,0 +1,346 @@
+<TaskerData sr="" dvi="1" tv="6.8.0-beta">
+	<Profile sr="prof224" ve="2">
+		<cdate>1797388262267</cdate>
+		<edate>1797388262267</edate>
+		<flags>8</flags>
+		<id>224</id>
+		<limit>true</limit>
+		<mid0>223</mid0>
+		<nme>RS Video Download</nme>
+		<Event sr="con0" ve="2">
+			<code>2101</code>
+			<pri>0</pri>
+			<Str sr="arg0" ve="3">com.instagram.android/com.google.android.youtube</Str>
+			<Str sr="arg1" ve="3">Download Video</Str>
+			<Str sr="arg2" ve="3"/>
+			<Str sr="arg3" ve="3"/>
+			<Str sr="arg4" ve="3"/>
+			<Str sr="arg5" ve="3"/>
+			<Str sr="arg6" ve="3"/>
+			<Str sr="arg7" ve="3"/>
+		</Event>
+	</Profile>
+	<Project sr="proj0" ve="2">
+		<cdate>1797388262267</cdate>
+		<name>DownDot</name>
+		<pids>224</pids>
+		<psort>EnabledAlpha</psort>
+		<scenes>DownDot Picker</scenes>
+		<ssort>Alpha</ssort>
+		<tids>223</tids>
+	</Project>
+	<Scene sr="sceneDownDot Picker">
+		<cdate>1797388262267</cdate>
+		<edate>1797388262267</edate>
+		<heightLand>-1</heightLand>
+		<heightPort>-1</heightPort>
+		<lj>H4sIAAAAAAAEAK1V22obMRD9FSPImx9yeWjwW3MjhYSGOCQPJZjxatYrqtUYadaJYwz9ln5av6Qj7cXXpqEUP3g1msuZM0fSQnkiVoOFMloN1NRk39GPMvBa9VVWGKs9OjX4tthakCUf/b0pwc/Fl/GVh+YNxXh0JOuUrkDQkm5qgXPyZXSbT6PLg3g3QbK6oBd3Qdz79eNn76BzXvYXG1nYsMVV0MHMaKQNa1v/ZKcQzdDnll7EcmmtmQYTxFrC641xGMR63KbguaQTOnJy/IRmUsRaZ2S1WkZAbePkhpXPIcNH8AYc70Gwjj1U4w7oPgbOC6KAPejFzoF7TD0tpFgCPUhEbLDPWEaWMC1Smbzk0ZidJMQZOr4Gpy36EBspum9xTrv1Z4MjszJytXzuK8jYkKs3Z7GrsU0OhSBzoxqYFJiBraL9INY0etXREPmxDYuQd3NYGKPdTtEa/5ClMV+YUJoQbmBOFQtc+Yk+ZUbSz/n2TFS3tcPQiDd430SwJeHNSW2JZZ+iIotN0FnFTHEe4/TRQgzboilJm9y042mCr4y1T0ZzkRgYk2Qom7LoYjOHER1NW93WUXegtXETMQQGz8ktEtUosR5gGFkTeBX02XuYh1v0E3xoVRVDPoBLCLluD8jJ8eHaCIXDL259eo/o2WRgh5kna9UOplDbuwxCV1VG9sIUstjTQJ3uHoOUIgOXof2v4m9BpMzvKg69l/89aluh6gS399gntw/ohj044cLHItG7IG/epCjYOEA3wTKVV5dOq45bYrl5vEi0y36fFn+b7fOuAHJfExSPxirdph5AJijbexTZzbsE40Zyhb47ackQA9DiDJqax5/WIuq36V/xne6HF+p7X32t2Mopl9u+rxyUuPY63aW3UcI15lBZlitJzsv8lnR9QYGlyZPh4h6D7Krlb2rj+TZbBwAA</lj>
+		<nme>DownDot Picker</nme>
+		<widthLand>-1</widthLand>
+		<widthPort>-1</widthPort>
+	</Scene>
+	<Task sr="task223">
+		<cdate>1797388262267</cdate>
+		<edate>1797388262267</edate>
+		<id>223</id>
+		<nme>DownDot - Download</nme>
+		<pri>100</pri>
+		<Action sr="act0" ve="7">
+			<code>547</code>
+			<label>Put YouTube / Instagram / Facebook URL in %link</label>
+			<on>false</on>
+			<Str sr="arg0" ve="3">%link</Str>
+			<Str sr="arg1" ve="3">https://www.instagram.com/reel/Dg7z6onIeKP/?hvrq=MTcxMG1keHM1eXg3Mw==</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act1" ve="7">
+			<code>547</code>
+			<Str sr="arg0" ve="3">%link</Str>
+			<Str sr="arg1" ve="3">%rs_text</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act2" ve="7">
+			<code>547</code>
+			<label>yt</label>
+			<on>false</on>
+			<Str sr="arg0" ve="3">%link</Str>
+			<Str sr="arg1" ve="3">https://youtu.be/toe-4e88u4A</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act3" ve="7">
+			<code>548</code>
+			<ConditionList sr="if">
+				<Condition sr="c0" ve="3">
+					<lhs>%link</lhs>
+					<op>13</op>
+					<rhs></rhs>
+				</Condition>
+			</ConditionList>
+			<Str sr="arg0" ve="3">Set %link first!</Str>
+			<Int sr="arg1" val="0"/>
+			<Str sr="arg10" ve="3"/>
+			<Int sr="arg11" val="1"/>
+			<Int sr="arg12" val="0"/>
+			<Str sr="arg13" ve="3"/>
+			<Int sr="arg2" val="1"/>
+			<Str sr="arg3" ve="3">DownDot</Str>
+			<Str sr="arg4" ve="3"/>
+			<Int sr="arg5" val="1"/>
+			<Str sr="arg6" ve="3"/>
+			<Int sr="arg7" val="0"/>
+			<Str sr="arg8" ve="3"/>
+			<Int sr="arg9" val="1"/>
+		</Action>
+		<Action sr="act4" ve="7">
+			<code>137</code>
+			<ConditionList sr="if">
+				<Condition sr="c0" ve="3">
+					<lhs>%link</lhs>
+					<op>13</op>
+					<rhs></rhs>
+				</Condition>
+			</ConditionList>
+			<Int sr="arg0" val="1"/>
+			<Str sr="arg1" ve="3"/>
+		</Action>
+		<Action sr="act5" ve="7">
+			<code>548</code>
+			<Str sr="arg0" ve="3">Fetching formats...</Str>
+			<Int sr="arg1" val="0"/>
+			<Str sr="arg10" ve="3"/>
+			<Int sr="arg11" val="1"/>
+			<Int sr="arg12" val="0"/>
+			<Str sr="arg13" ve="3"/>
+			<Int sr="arg2" val="1"/>
+			<Str sr="arg3" ve="3"/>
+			<Str sr="arg4" ve="3"/>
+			<Int sr="arg5" val="1"/>
+			<Str sr="arg6" ve="3"/>
+			<Int sr="arg7" val="0"/>
+			<Str sr="arg8" ve="3">downdot_status</Str>
+			<Int sr="arg9" val="1"/>
+		</Action>
+		<Action sr="act6" ve="7">
+			<code>123</code>
+			<se>false</se>
+			<Str sr="arg0" ve="3">CLASSPATH=/sdcard/Tasker/DownDot/engine/downdot-engine.jar app_process /sdcard/Tasker/DownDot/engine com.downdot.engine.Main --mode info --url "%link"</Str>
+			<Int sr="arg1" val="45"/>
+			<Int sr="arg2" val="1"/>
+			<Str sr="arg3" ve="3">%info_raw</Str>
+			<Str sr="arg4" ve="3">%info_err</Str>
+			<Str sr="arg5" ve="3"/>
+			<Int sr="arg6" val="1"/>
+			<Int sr="arg7" val="0"/>
+		</Action>
+		<Action sr="act7" ve="7">
+			<code>547</code>
+			<Str sr="arg0" ve="3">%info_json</Str>
+			<Str sr="arg1" ve="3">%info_raw</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act8" ve="7">
+			<code>37</code>
+			<ConditionList sr="if">
+				<Condition sr="c0" ve="3">
+					<lhs>%info_json.ok</lhs>
+					<op>1</op>
+					<rhs>true</rhs>
+				</Condition>
+			</ConditionList>
+		</Action>
+		<Action sr="act9" ve="7">
+			<code>523</code>
+			<Str sr="arg0" ve="3">DownDot Error</Str>
+			<Str sr="arg1" ve="3">%info_json.error %info_err</Str>
+			<Str sr="arg10" ve="3"/>
+			<Str sr="arg11" ve="3">DownDot</Str>
+			<Img sr="arg2" ve="2">
+				<nme>symbol:error</nme>
+			</Img>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="5"/>
+			<Int sr="arg6" val="0"/>
+			<Int sr="arg7" val="1"/>
+			<Int sr="arg8" val="0"/>
+			<Str sr="arg9" ve="3"/>
+		</Action>
+		<Action sr="act10" ve="7">
+			<code>137</code>
+			<Int sr="arg0" val="1"/>
+			<Str sr="arg1" ve="3"/>
+		</Action>
+		<Action sr="act11" ve="7">
+			<code>38</code>
+		</Action>
+		<Action sr="act12" ve="7">
+			<code>547</code>
+			<Str sr="arg0" ve="3">%platform</Str>
+			<Str sr="arg1" ve="3">%info_json.platform</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act13" ve="7">
+			<code>547</code>
+			<Str sr="arg0" ve="3">%video_title</Str>
+			<Str sr="arg1" ve="3">%info_json.title</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act14" ve="7">
+			<code>354</code>
+			<Str sr="arg0" ve="3">%fmt_id</Str>
+			<Str sr="arg1" ve="3">%info_json.formats.id()</Str>
+			<Str sr="arg2" ve="3">,</Str>
+		</Action>
+		<Action sr="act15" ve="7">
+			<code>354</code>
+			<Str sr="arg0" ve="3">%fmt_label</Str>
+			<Str sr="arg1" ve="3">%info_json.formats.label()</Str>
+			<Str sr="arg2" ve="3">,</Str>
+		</Action>
+		<Action sr="act16" ve="7">
+			<code>479</code>
+			<se>false</se>
+			<Str sr="arg0" ve="3">DownDot Picker</Str>
+			<Str sr="arg1" ve="3"/>
+			<Str sr="arg2" ve="3">DialogWithResult</Str>
+			<Str sr="arg3" ve="3"/>
+			<Str sr="arg4" ve="3"/>
+			<Str sr="arg5" ve="3"/>
+			<Str sr="arg6" ve="3"/>
+			<Int sr="arg7" val="1"/>
+			<Str sr="arg8" ve="3"/>
+			<Str sr="arg9" ve="3"/>
+			<Str sr="arg10" ve="3"/>
+			<Int sr="arg11" val="0"/>
+			<Int sr="arg12" val="0"/>
+			<Int sr="arg13" val="0"/>
+			<Str sr="arg14" ve="3"/>
+			<Int sr="arg15" val="1"/>
+		</Action>
+		<Action sr="act17" ve="7">
+			<code>137</code>
+			<ConditionList sr="if">
+				<Condition sr="c0" ve="3">
+					<lhs>%chosen_format</lhs>
+					<op>13</op>
+					<rhs></rhs>
+				</Condition>
+			</ConditionList>
+			<Int sr="arg0" val="0"/>
+			<Str sr="arg1" ve="3"/>
+		</Action>
+		<Action sr="act18" ve="7">
+			<code>548</code>
+			<Str sr="arg0" ve="3">Downloading: %chosen_label</Str>
+			<Int sr="arg1" val="0"/>
+			<Str sr="arg10" ve="3"/>
+			<Int sr="arg11" val="1"/>
+			<Int sr="arg12" val="0"/>
+			<Str sr="arg13" ve="3"/>
+			<Int sr="arg2" val="1"/>
+			<Str sr="arg3" ve="3"/>
+			<Str sr="arg4" ve="3"/>
+			<Int sr="arg5" val="1"/>
+			<Str sr="arg6" ve="3"/>
+			<Int sr="arg7" val="0"/>
+			<Str sr="arg8" ve="3">downdot_status</Str>
+			<Int sr="arg9" val="1"/>
+		</Action>
+		<Action sr="act19" ve="7">
+			<code>123</code>
+			<se>false</se>
+			<Str sr="arg0" ve="3">CLASSPATH=/sdcard/Tasker/DownDot/engine/downdot-engine.jar app_process /sdcard/Tasker/DownDot/engine com.downdot.engine.Main --mode download --url "%link" --format "%chosen_format" --out "/sdcard/Download/DownDot"</Str>
+			<Int sr="arg1" val="120"/>
+			<Int sr="arg2" val="1"/>
+			<Str sr="arg3" ve="3">%dl_raw</Str>
+			<Str sr="arg4" ve="3">%dl_err</Str>
+			<Str sr="arg5" ve="3"/>
+			<Int sr="arg6" val="1"/>
+			<Int sr="arg7" val="0"/>
+		</Action>
+		<Action sr="act20" ve="7">
+			<code>547</code>
+			<Str sr="arg0" ve="3">%dl_json</Str>
+			<Str sr="arg1" ve="3">%dl_raw</Str>
+			<Int sr="arg2" val="0"/>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="1"/>
+		</Action>
+		<Action sr="act21" ve="7">
+			<code>37</code>
+			<ConditionList sr="if">
+				<Condition sr="c0" ve="3">
+					<lhs>%dl_json.ok</lhs>
+					<op>0</op>
+					<rhs>true</rhs>
+				</Condition>
+			</ConditionList>
+		</Action>
+		<Action sr="act22" ve="7">
+			<code>523</code>
+			<Str sr="arg0" ve="3">Video Saved</Str>
+			<Str sr="arg1" ve="3">%dl_json.title (%dl_json.ext) -&gt; %dl_json.file</Str>
+			<Str sr="arg10" ve="3"/>
+			<Str sr="arg11" ve="3">DownDot</Str>
+			<Img sr="arg2" ve="2">
+				<nme>symbol:download_done</nme>
+			</Img>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="3"/>
+			<Int sr="arg6" val="0"/>
+			<Int sr="arg7" val="3"/>
+			<Int sr="arg8" val="0"/>
+			<Str sr="arg9" ve="3"/>
+		</Action>
+		<Action sr="act23" ve="7">
+			<code>43</code>
+		</Action>
+		<Action sr="act24" ve="7">
+			<code>523</code>
+			<Str sr="arg0" ve="3">Video Download Failed</Str>
+			<Str sr="arg1" ve="3">%dl_json.error %dl_err</Str>
+			<Str sr="arg10" ve="3"/>
+			<Str sr="arg11" ve="3">DownDot</Str>
+			<Img sr="arg2" ve="2">
+				<nme>symbol:file_download_off</nme>
+			</Img>
+			<Int sr="arg3" val="0"/>
+			<Int sr="arg4" val="0"/>
+			<Int sr="arg5" val="5"/>
+			<Int sr="arg6" val="0"/>
+			<Int sr="arg7" val="1"/>
+			<Int sr="arg8" val="0"/>
+			<Str sr="arg9" ve="3"/>
+		</Action>
+		<Action sr="act25" ve="7">
+			<code>38</code>
+		</Action>
+	</Task>
+</TaskerData>
