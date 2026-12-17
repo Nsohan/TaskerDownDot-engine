@@ -9,6 +9,7 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
+import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
@@ -51,13 +52,19 @@ object InstagramExtractor {
                 )
 
             val errors = mutableListOf<String>()
-            trySsrHtml(shortcode, rawUrl, errors)?.let { return@withContext Result.success(it) }
+            val ssrResult = trySsrHtml(shortcode, rawUrl, errors)
+            if (ssrResult.video != null) return@withContext Result.success(ssrResult.video)
             tryPolarisGraphQL(shortcode, errors)?.let { return@withContext Result.success(it) }
             tryEmbedHtml(shortcode, rawUrl, errors)?.let { return@withContext Result.success(it) }
             val ogResult = tryOpenGraph(shortcode, rawUrl, errors)
             if (ogResult.video != null) return@withContext Result.success(ogResult.video)
             if (ogResult.isImageOnly) {
                 return@withContext Result.failure(Exception("This Instagram post is an image, not a video."))
+            }
+            if (!ssrResult.gatingReason.isNullOrBlank()) {
+                return@withContext Result.failure(
+                    Exception("Instagram gated this post: ${ssrResult.gatingReason}. Add your sessionid to /sdcard/Tasker/DownDot/engine/ig_session.txt to download.")
+                )
             }
 
             val detail = if (errors.isNotEmpty()) " (${errors.joinToString("; ")})" else ""
@@ -90,6 +97,7 @@ object InstagramExtractor {
                 .header("User-Agent", USER_AGENT)
                 .header("Accept", "*/*")
                 .header("Accept-Language", "en-US,en;q=0.9")
+                .withOptionalSessionCookie()
                 .build()
 
             val homeHtml = client.newCall(homeReq).execute().use { it.body?.string() ?: "" }
@@ -140,6 +148,7 @@ object InstagramExtractor {
                     .apply { if (csrfToken.isNotBlank()) header("X-CSRFToken", csrfToken) }
                     .header("X-FB-LSD", lsdToken)
                     .header("X-Requested-With", "XMLHttpRequest")
+                    .withOptionalSessionCookie()
                     .build()
 
                 val (code, postResponse) = client.newCall(postReq).execute().use { resp ->
@@ -213,6 +222,23 @@ object InstagramExtractor {
         )
     }
 
+    private fun loadOptionalSessionCookie(): String? {
+        return try {
+            val file = File("/sdcard/Tasker/DownDot/engine/ig_session.txt")
+            if (!file.isFile || !file.canRead()) return null
+            val raw = file.readText().trim()
+            if (raw.isEmpty()) return null
+            if (raw.contains("=")) raw else "sessionid=$raw"
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun Request.Builder.withOptionalSessionCookie(): Request.Builder {
+        loadOptionalSessionCookie()?.let { header("Cookie", it) }
+        return this
+    }
+
     private fun Request.Builder.browserNavigationHeaders(): Request.Builder = this
         .header("User-Agent", USER_AGENT)
         .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8")
@@ -222,6 +248,7 @@ object InstagramExtractor {
         .header("Sec-Fetch-Site", "none")
         .header("Sec-Fetch-User", "?1")
         .header("Upgrade-Insecure-Requests", "1")
+        .withOptionalSessionCookie()
 
     private fun normalizeEscapedHtml(html: String): String = html
         .replace("\\\\/", "/")
@@ -232,11 +259,14 @@ object InstagramExtractor {
         .replace("\\u0026", "&")
         .replace("&amp;", "&")
 
-    private fun trySsrHtml(shortcode: String, rawUrl: String, errors: MutableList<String>): VideoInfo? {
+    private data class SsrResult(val video: VideoInfo? = null, val gatingReason: String? = null)
+
+    private fun trySsrHtml(shortcode: String, rawUrl: String, errors: MutableList<String>): SsrResult {
         val urls = listOf(
             "https://www.instagram.com/reel/$shortcode/",
             "https://www.instagram.com/p/$shortcode/"
         )
+        var gatingReason: String? = null
         for (pageUrl in urls) {
             try {
                 val req = Request.Builder()
@@ -252,7 +282,18 @@ object InstagramExtractor {
                 ).firstNotNullOfOrNull { p ->
                     val m = p.matcher(normalized)
                     if (m.find()) m.group(1) else null
-                } ?: continue
+                }
+                if (videoUrl == null) {
+                    if (gatingReason == null) {
+                        val gatingMatcher = Pattern.compile(
+                            "\"gating_ruling\"\\s*:\\s*\\{[^}]*?\"title\"\\s*:\\s*\"([^\"]+)\""
+                        ).matcher(normalized)
+                        if (gatingMatcher.find()) {
+                            gatingReason = gatingMatcher.group(1)?.ifBlank { null }
+                        }
+                    }
+                    continue
+                }
 
                 val userMatcher = Pattern.compile("\"username\"\\s*:\\s*\"([^\"]+)\"").matcher(normalized)
                 val uploader = if (userMatcher.find()) userMatcher.group(1)?.ifBlank { null } ?: "Instagram" else "Instagram"
@@ -262,19 +303,21 @@ object InstagramExtractor {
                     titleMatcher.group(1)?.ifBlank { null } ?: "Instagram Reel ($shortcode)"
                 } else "Instagram Reel ($shortcode)"
 
-                return buildVideoInfo(
-                    id = shortcode,
-                    originalUrl = rawUrl,
-                    title = title.take(120),
-                    uploaderName = uploader,
-                    thumbnailUrl = "",
-                    videoStreamUrl = videoUrl
+                return SsrResult(
+                    video = buildVideoInfo(
+                        id = shortcode,
+                        originalUrl = rawUrl,
+                        title = title.take(120),
+                        uploaderName = uploader,
+                        thumbnailUrl = "",
+                        videoStreamUrl = videoUrl
+                    )
                 )
             } catch (e: Exception) {
                 errors.add("ssr: ${e.javaClass.simpleName}: ${e.message}")
             }
         }
-        return null
+        return SsrResult(gatingReason = gatingReason)
     }
 
     private fun tryEmbedHtml(shortcode: String, rawUrl: String, errors: MutableList<String>): VideoInfo? {
